@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Jar — Gamified Learning for K-10 Success</title>
+
+  <!-- Google Fonts: Fredoka (playful headings) & Inter (crisp body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cosmic: {
+              950: '#070B1A',
+              900: '#0B1026',
+              800: '#1B1F4B',
+              700: '#272C66',
+            },
+            star: '#FFD166',
+            cyanGlow: '#06D6A0',
+            skyGlow: '#38BDF8',
+            violetGlow: '#A78BFA',
+          },
+          boxShadow: {
+            'star-glow': '0 0 25px rgba(255, 209, 102, 0.45)',
+            'cyan-glow': '0 0 25px rgba(6, 214, 160, 0.35)',
+            'jar-glow': '0 0 60px rgba(56, 189, 248, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Animations & Cosmic Effects -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Cosmic Hero Background */
+    .cosmic-bg {
+      background: radial-gradient(circle at 80% 25%, rgba(167, 139, 250, 0.18), transparent 45%),
+                  radial-gradient(circle at 20% 75%, rgba(6, 214, 160, 0.14), transparent 45%),
+                  linear-gradient(135deg, #0B1026 0%, #1B1F4B 55%, #12163A 100%);
+    }
+
+    /* Subtle floating animations for stars and jar */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes floatFast {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes dropIntoJar {
+      0% { transform: translateY(-130px) scale(0.4) rotate(-30deg); opacity: 0; }
+      60% { transform: translateY(8px) scale(1.15) rotate(10deg); opacity: 1; }
+      80% { transform: translateY(-5px) scale(0.95) rotate(-5deg); opacity: 1; }
+      100% { transform: translateY(0px) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .animate-float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-float-fast { animation: floatFast 3.2s ease-in-out infinite; }
+    .animate-twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+    .animate-drop { animation: dropIntoJar 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-shake { animation: shakeGentle 0.35s ease-in-out; }
+
+    /* Glassmorphism card helper */
+    .glass-dark {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-star selection:text-cosmic-900">
+
+  <!-- =========================================================
+       1. STICKY NAVBAR
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cosmic-900/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo with Custom Glowing Jar SVG -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 border border-white/15 group-hover:border-star/60 transition">
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Jar Lid -->
+              <rect x="20" y="6" width="24" height="7" rx="3" fill="#FFD166"/>
+              <rect x="23" y="13" width="18" height="4" rx="1.5" fill="#F59E0B"/>
+              <!-- Glass Body -->
+              <path d="M18 19C15 21 13 25 13 30V49C13 54 17 58 22 58H42C47 58 51 54 51 49V30C51 25 49 21 46 19H18Z" fill="url(#navJarGrad)" stroke="#38BDF8" stroke-width="2.5"/>
+              <!-- Glowing Star inside -->
+              <path d="M32 27L34.5 32.5L40.5 33.2L36 37.2L37.2 43L32 40L26.8 43L28 37.2L23.5 33.2L29.5 32.5L32 27Z" fill="#FFD166"/>
+              <!-- Mini Sparkles -->
+              <circle cx="23" cy="48" r="2.2" fill="#06D6A0"/>
+              <circle cx="41" cy="46" r="2.5" fill="#A78BFA"/>
+              <defs>
+                <linearGradient id="navJarGrad" x1="13" y1="19" x2="51" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38BDF8" stop-opacity="0.35"/>
+                  <stop offset="1" stop-color="#A78BFA" stop-opacity="0.25"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-xl sm:text-2xl font-bold text-white tracking-wide">
+              Study <span class="text-star">Jar</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-skyGlow/80 font-semibold">K-10 Gamified</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+          <a href="#features" class="hover:text-star transition">Features</a>
+          <a href="#demo" class="hover:text-star transition">Try a Quest</a>
+          <a href="#impact" class="hover:text-star transition">Impact</a>
+          <a href="#benefits" class="hover:text-star transition">For Schools &amp; CSR</a>
+          <a href="#plans" class="hover:text-star transition">Plans</a>
+        </nav>
+
+        <!-- Desktop CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openSignupModal('student')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-star to-amber-400 text-cosmic-900 font-bold text-sm shadow-star-glow hover:scale-105 active:scale-95 transition">
+            <span>Start Free Quest</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="menuIconOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+              <path id="menuIconClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cosmic-900/95 border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#features" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-star font-medium">Features</a>
+      <a href="#demo" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-star font-medium">Try a Quest</a>
+      <a href="#impact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-star font-medium">Impact</a>
+      <a href="#benefits" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-star font-medium">For Schools &amp; CSR</a>
+      <a href="#plans" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-star font-medium">Plans</a>
+      <button onclick="closeMobileMenu(); openSignupModal('student')" class="w-full mt-2 px-5 py-3 rounded-xl bg-gradient-to-r from-star to-amber-400 text-cosmic-900 font-bold text-sm shadow-star-glow">
+        Start Free Quest
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION (COSMIC GLOWING JAR)
+  ========================================================== -->
+  <section class="cosmic-bg relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden text-white">
+    <!-- Decorative Background Twinkling Stars -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute top-24 left-[10%] w-2 h-2 rounded-full bg-star animate-twinkle"></div>
+      <div class="absolute top-40 left-[42%] w-1.5 h-1.5 rounded-full bg-skyGlow animate-twinkle" style="animation-delay: 0.7s;"></div>
+      <div class="absolute bottom-28 left-[18%] w-2.5 h-2.5 rounded-full bg-violetGlow animate-twinkle" style="animation-delay: 1.4s;"></div>
+      <div class="absolute top-32 right-[12%] w-2 h-2 rounded-full bg-cyanGlow animate-twinkle" style="animation-delay: 1s;"></div>
+      <div class="absolute bottom-20 right-[35%] w-1.5 h-1.5 rounded-full bg-star animate-twinkle" style="animation-delay: 2s;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-xs sm:text-sm font-semibold text-star mb-6">
+            <span class="w-2 h-2 rounded-full bg-cyanGlow animate-pulse"></span>
+            Built at BBD NIIT, Lucknow • Classes 1–10 (K-10)
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+            Study Jar: <span class="text-transparent bg-clip-text bg-gradient-to-r from-star via-amber-300 to-cyanGlow">Gamified Learning</span> for K-10 Success
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Turn daily school syllabus topics (Classes 1–10) into bite-sized interactive quests, streaks, and glowing rewards. Watch your personal Study Jar fill with stars as you master every chapter.
+          </p>
+
+          <!-- Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <a href="#demo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-star to-amber-400 text-cosmic-900 font-bold text-base shadow-star-glow hover:scale-[1.03] active:scale-95 transition">
+              <span>Try a Mini-Quest</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </a>
+            <button onclick="openSignupModal('csr')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl glass-dark text-white font-semibold text-base hover:bg-white/15 hover:border-skyGlow/50 transition">
+              <span>Partner via CSR / Schools</span>
+              <svg class="w-4 h-4 text-skyGlow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+          </div>
+
+          <!-- Quick Trust Pills -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+            <span class="flex items-center gap-1.5"><span class="text-cyanGlow">✔</span> Offline-First Packs</span>
+            <span class="flex items-center gap-1.5"><span class="text-cyanGlow">✔</span> Safe Retries &amp; Hints</span>
+            <span class="flex items-center gap-1.5"><span class="text-cyanGlow">✔</span> CBSE / ICSE / State Aligned</span>
+          </div>
+        </div>
+
+        <!-- Right Visual: Animated Glowing Cosmic Study Jar SVG -->
+        <div class="lg:col-span-5 flex justify-center relative">
+          <!-- Outer Ambient Glow -->
+          <div class="absolute inset-0 bg-gradient-to-tr from-skyGlow/20 via-violetGlow/20 to-star/20 blur-3xl rounded-full scale-90"></div>
+
+          <div class="relative w-full max-w-sm animate-float-slow">
+            <!-- Floating Subject Badges around the Jar -->
+            <div class="absolute -left-2 sm:-left-6 top-14 glass-dark px-3 py-2 rounded-2xl flex items-center gap-2 shadow-lg animate-float-fast z-20">
+              <span class="w-7 h-7 rounded-lg bg-skyGlow/20 text-skyGlow flex items-center justify-center font-bold text-sm">∑</span>
+              <span class="text-xs font-semibold text-white">Math Quests</span>
+            </div>
+
+            <div class="absolute -right-2 sm:-right-6 top-28 glass-dark px-3 py-2 rounded-2xl flex items-center gap-2 shadow-lg animate-float-fast z-20" style="animation-delay: 0.8s;">
+              <span class="w-7 h-7 rounded-lg bg-cyanGlow/20 text-cyanGlow flex items-center justify-center font-bold text-sm">⚛</span>
+              <span class="text-xs font-semibold text-white">Science Lab</span>
+            </div>
+
+            <div class="absolute -left-1 sm:-left-4 bottom-16 glass-dark px-3 py-2 rounded-2xl flex items-center gap-2 shadow-lg animate-float-fast z-20" style="animation-delay: 1.5s;">
+              <span class="w-7 h-7 rounded-lg bg-violetGlow/20 text-violetGlow flex items-center justify-center font-bold text-sm">Aa</span>
+              <span class="text-xs font-semibold text-white">Grammar</span>
+            </div>
+
+            <!-- Main Hero Study Jar SVG -->
+            <svg class="w-full h-auto drop-shadow-2xl" viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Glowing Study Jar filled with golden stars and learning badges">
+              <defs>
+                <linearGradient id="heroJarGlass" x1="80" y1="90" x2="280" y2="355" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38BDF8" stop-opacity="0.28"/>
+                  <stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.16"/>
+                  <stop offset="1" stop-color="#06D6A0" stop-opacity="0.25"/>
+                </linearGradient>
+                <linearGradient id="heroLidGrad" x1="115" y1="36" x2="245" y2="74" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFD166"/>
+                  <stop offset="1" stop-color="#F59E0B"/>
+                </linearGradient>
+                <radialGradient id="jarInnerGlow" cx="50%" cy="65%" r="50%">
+                  <stop offset="0%" stop-color="#FFD166" stop-opacity="0.5"/>
+                  <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#0B1026" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Floating Top Sparkles -->
+              <path class="animate-twinkle" d="M180 8L183 16L191 19L183 22L180 30L177 22L169 19L177 16L180 8Z" fill="#FFD166"/>
+              <circle class="animate-twinkle" cx="122" cy="30" r="3.5" fill="#06D6A0" style="animation-delay:0.5s"/>
+              <circle class="animate-twinkle" cx="242" cy="24" r="4" fill="#A78BFA" style="animation-delay:1.1s"/>
+
+              <!-- Jar Lid -->
+              <rect x="115" y="42" width="130" height="24" rx="10" fill="url(#heroLidGrad)"/>
+              <rect x="128" y="66" width="104" height="14" rx="5" fill="#D97706"/>
+              <!-- Lid Highlight -->
+              <rect x="128" y="47" width="60" height="5" rx="2.5" fill="#FFFBEB" fill-opacity="0.6"/>
+
+              <!-- Inner Magical Glow -->
+              <ellipse cx="180" cy="255" rx="95" ry="90" fill="url(#jarInnerGlow)"/>
+
+              <!-- Jar Glass Body -->
+              <path d="M122 82C94 94 78 122 78 156V308C78 340 104 364 136 364H224C256 364 282 340 282 308V156C282 122 266 94 238 82H122Z"
+                    fill="url(#heroJarGlass)" stroke="#38BDF8" stroke-width="3.5" stroke-opacity="0.75"/>
+
+              <!-- Glowing Liquid / Star Energy Base -->
+              <path d="M84 265C118 250 155 275 186 262C222 247 254 264 276 258V308C276 336 253 358 224 358H136C107 358 84 336 84 308V265Z"
+                    fill="#38BDF8" fill-opacity="0.22"/>
+
+              <!-- Glowing Stars & Badges Inside the Jar -->
+              <!-- Big Center Star -->
+              <g class="animate-float-fast">
+                <path d="M180 155L190 176L213 179L196 195L200 218L180 207L160 218L164 195L147 179L170 176L180 155Z" fill="#FFD166"/>
+              </g>
+              <!-- Left Star -->
+              <path d="M132 232L138 245L152 247L142 257L144 271L132 264L120 271L122 257L112 247L126 245L132 232Z" fill="#FDE047"/>
+              <!-- Right Star -->
+              <path d="M228 225L234 238L248 240L238 250L240 264L228 257L216 264L218 250L208 240L222 238L228 225Z" fill="#FFD166"/>
+              <!-- Bottom Milestone Collectibles -->
+              <circle cx="155" cy="312" r="18" fill="#06D6A0" fill-opacity="0.85"/>
+              <text x="155" y="317" text-anchor="middle" fill="#0B1026" font-family="Fredoka" font-weight="700" font-size="14">★</text>
+
+              <circle cx="205" cy="316" r="16" fill="#A78BFA" fill-opacity="0.9"/>
+              <text x="205" y="321" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-weight="700" font-size="13">A+</text>
+
+              <circle cx="120" cy="306" r="12" fill="#38BDF8" fill-opacity="0.85"/>
+              <circle cx="242" cy="304" r="13" fill="#FFD166" fill-opacity="0.9"/>
+
+              <!-- Glass Reflections -->
+              <path d="M102 145V285" stroke="white" stroke-width="5" stroke-linecap="round" stroke-opacity="0.28"/>
+              <path d="M102 302V314" stroke="white" stroke-width="5" stroke-linecap="round" stroke-opacity="0.28"/>
+              <path d="M258 148V210" stroke="white" stroke-width="3" stroke-linecap="round" stroke-opacity="0.18"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. THE PROBLEM & WHY STUDY JAR (IMPACT BANNER)
+  ========================================================== -->
+  <section id="impact" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- ASER 2024 Highlight Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-cosmic-900 via-cosmic-800 to-cosmic-900 p-6 sm:p-10 text-white shadow-xl mb-14 border border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4 text-center lg:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase tracking-wider mb-3">
+              ASER 2024 Report
+            </span>
+            <div class="font-display text-5xl sm:text-6xl font-bold text-star">48.8%</div>
+            <p class="text-sm text-slate-300 mt-1">of Class V students can read a Class II text</p>
+          </div>
+          <div class="lg:col-span-8 lg:border-l lg:border-white/15 lg:pl-8">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-3">Why Traditional Rote Learning Is Failing K-10 Students</h2>
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Heavy textbooks and passive lectures trigger boredom, exam anxiety, and inconsistent study habits. Existing EdTech apps are often expensive, data-heavy, or overly complex. <strong class="text-white">Study Jar</strong> bridges this gap by turning daily school chapters into playful, low-stakes quests that build real conceptual mastery.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contrast Cards: Traditional vs Study Jar -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Traditional Rote Learning -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold">✕</div>
+            <h3 class="text-xl font-bold text-slate-900">Traditional Rote Textbooks</h3>
+          </div>
+          <ul class="space-y-3.5 text-slate-600 text-sm sm:text-base">
+            <li class="flex items-start gap-3"><span class="text-rose-500 font-bold mt-0.5">•</span> Long, passive chapters that feel boring and overwhelming</li>
+            <li class="flex items-start gap-3"><span class="text-rose-500 font-bold mt-0.5">•</span> High fear of making mistakes and pre-exam stress</li>
+            <li class="flex items-start gap-3"><span class="text-rose-500 font-bold mt-0.5">•</span> Temporary memorization without lasting comprehension</li>
+            <li class="flex items-start gap-3"><span class="text-rose-500 font-bold mt-0.5">•</span> Expensive tuitions or internet-heavy video apps</li>
+          </ul>
+        </div>
+
+        <!-- The Study Jar Way -->
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-50 to-sky-50 border border-emerald-200 p-7 sm:p-8 shadow-sm">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-cyanGlow text-cosmic-900 flex items-center justify-center text-xl font-bold">★</div>
+            <h3 class="text-xl font-bold text-cosmic-900">The Study Jar Way</h3>
+          </div>
+          <ul class="space-y-3.5 text-slate-700 text-sm sm:text-base">
+            <li class="flex items-start gap-3"><span class="text-emerald-600 font-bold mt-0.5">✔</span> Bite-sized 5-minute syllabus quests aligned to Classes 1–10</li>
+            <li class="flex items-start gap-3"><span class="text-emerald-600 font-bold mt-0.5">✔</span> Instant hints &amp; safe retries that eliminate exam anxiety</li>
+            <li class="flex items-start gap-3"><span class="text-emerald-600 font-bold mt-0.5">✔</span> Tangible glowing Study Jar that rewards daily consistency</li>
+            <li class="flex items-start gap-3"><span class="text-emerald-600 font-bold mt-0.5">✔</span> Offline-first quest packs built for Tier 2, Tier 3 &amp; rural India</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CORE FEATURES GRID
+  ========================================================== -->
+  <section id="features" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-3">Core Features</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-cosmic-900 mb-4">Everything Students Need to Love Studying</h2>
+        <p class="text-slate-600 text-base">Designed for daily habit-building, conceptual clarity, and stress-free progress across Classes 1 to 10.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-5">🎯</div>
+          <h3 class="text-xl font-bold text-cosmic-900 mb-2.5">Interactive Learning Quests</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Curriculum-aligned chapters (Classes 1–10) broken into bite-sized, level-based adventures and mini-challenges instead of walls of textbook text.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-5">✨</div>
+          <h3 class="text-xl font-bold text-cosmic-900 mb-2.5">Tangible "Study Jar" Progress</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Watch your personal virtual jar physically fill up with glowing stars, rare badges, and milestone collectibles as you master every topic.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-5">💡</div>
+          <h3 class="text-xl font-bold text-cosmic-900 mb-2.5">Safe Retries &amp; Instant Hints</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Low-stakes practice with helpful step-by-step hints and penalty-free retries removes the fear of making mistakes and builds lasting confidence.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center text-2xl mb-5">🏆</div>
+          <h3 class="text-xl font-bold text-cosmic-900 mb-2.5">Friendly Class Leaderboards</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Celebrate daily study streaks and milestone jars with classmates in a healthy, encouraging environment that sparks positive peer motivation.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition md:col-span-2 lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-cosmic-900 text-cyanGlow flex items-center justify-center text-2xl">📡</div>
+            <div>
+              <h3 class="text-xl font-bold text-cosmic-900 mb-2">Offline-First Quest Packs</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Built for real India—download lightweight chapter packs once and study reliably without continuous high-speed internet. Ideal for Tier 2, Tier 3, and rural learners on entry-level smartphones.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. INTERACTIVE "FILL YOUR STUDY JAR" LIVE DEMO WIDGET
+  ========================================================== -->
+  <section id="demo" class="py-16 sm:py-24 cosmic-bg text-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full glass-dark text-star text-xs font-bold uppercase tracking-wider mb-3">Interactive Live Demo</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3">Try a Mini-Quest &amp; Fill Your Study Jar</h2>
+        <p class="text-slate-300 text-sm sm:text-base">Pick a subject, answer 3 quick K-10 questions with instant hints, and watch glowing stars drop into your jar!</p>
+      </div>
+
+      <!-- Subject Switcher Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-8" role="tablist" aria-label="Select Quiz Subject">
+        <button onclick="selectSubject('math')" id="tab-math" class="subject-tab px-5 py-2.5 rounded-full font-bold text-sm transition bg-star text-cosmic-900 shadow-star-glow">
+          ∑ Math
+        </button>
+        <button onclick="selectSubject('science')" id="tab-science" class="subject-tab px-5 py-2.5 rounded-full font-bold text-sm transition glass-dark text-slate-200 hover:bg-white/15">
+          ⚛ Science
+        </button>
+        <button onclick="selectSubject('grammar')" id="tab-grammar" class="subject-tab px-5 py-2.5 rounded-full font-bold text-sm transition glass-dark text-slate-200 hover:bg-white/15">
+          Aa English Grammar
+        </button>
+      </div>
+
+      <!-- Interactive Demo Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center glass-dark rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl">
+        <!-- Left: Quiz Interface -->
+        <div class="lg:col-span-7">
+          <!-- Top Stats Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span id="demoQuestionBadge" class="px-3 py-1 rounded-full bg-skyGlow/20 text-skyGlow text-xs font-bold">Question 1 of 3</span>
+              <span id="demoSubjectLabel" class="text-xs text-slate-300 font-medium">Math Quest</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+              <span class="text-star">🔥 Streak: <span id="streakCount">0</span></span>
+              <span class="text-cyanGlow">★ Stars: <span id="starCount">0</span>/3</span>
+            </div>
+          </div>
+
+          <!-- Active Question Area -->
+          <div id="quizContainer">
+            <h3 id="questionText" class="text-xl sm:text-2xl font-bold text-white mb-6 leading-snug">
+              Loading quest...
+            </h3>
+
+            <!-- Options Grid -->
+            <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Hint & Feedback Area -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+              <button id="hintBtn" onclick="toggleHint()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-star text-xs sm:text-sm font-semibold transition">
+                <span>💡 Need a Hint?</span>
+              </button>
+              <button onclick="resetSubject()" class="text-xs text-slate-400 hover:text-white underline transition">
+                Reset Quest
+              </button>
+            </div>
+
+            <!-- Hint Box -->
+            <div id="hintBox" class="hidden mt-4 p-3.5 rounded-2xl bg-amber-400/15 border border-star/30 text-amber-100 text-xs sm:text-sm">
+              <!-- Hint text -->
+            </div>
+
+            <!-- Feedback Message -->
+            <div id="feedbackBox" class="hidden mt-4 p-3.5 rounded-2xl text-xs sm:text-sm font-semibold">
+              <!-- Feedback text -->
+            </div>
+          </div>
+
+          <!-- Celebratory Completion State -->
+          <div id="celebrationBox" class="hidden text-center py-6">
+            <div class="text-5xl mb-3">🎉</div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-star mb-2">Study Jar Filled! 100% Mastery</h3>
+            <p class="text-slate-200 text-sm sm:text-base mb-6">
+              Awesome job! You earned 3 glowing stars and unlocked the <span id="badgeName" class="text-cyanGlow font-bold">Quest Master</span> badge.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="nextSubject()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanGlow to-skyGlow text-cosmic-900 font-bold text-sm hover:scale-105 transition">
+                Try Next Subject →
+              </button>
+              <button onclick="openSignupModal('student')" class="px-6 py-3 rounded-xl bg-star text-cosmic-900 font-bold text-sm shadow-star-glow hover:scale-105 transition">
+                Save My Progress Free
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Visual Study Jar -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-56 sm:w-64">
+            <svg id="demoJarSvg" class="w-full h-auto drop-shadow-2xl" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Study Jar Progress Visual">
+              <defs>
+                <linearGradient id="demoJarGlass" x1="40" y1="60" x2="220" y2="275" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38BDF8" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#A78BFA" stop-opacity="0.18"/>
+                </linearGradient>
+                <clipPath id="jarClip">
+                  <path d="M84 64C62 74 48 96 48 124V234C48 258 68 278 92 278H168C192 278 212 258 212 234V124C212 96 198 74 176 64H84Z"/>
+                </clipPath>
+              </defs>
+
+              <!-- Lid -->
+              <rect x="78" y="28" width="104" height="20" rx="8" fill="#FFD166"/>
+              <rect x="88" y="48" width="84" height="12" rx="4" fill="#D97706"/>
+
+              <!-- Rising Glowing Energy Fill (Clipped to Jar) -->
+              <g clip-path="url(#jarClip)">
+                <rect id="jarFillRect" x="45" y="278" width="170" height="0" fill="#06D6A0" fill-opacity="0.28" class="transition-all duration-700 ease-out"/>
+              </g>
+
+              <!-- Jar Glass Outline -->
+              <path d="M84 64C62 74 48 96 48 124V234C48 258 68 278 92 278H168C192 278 212 258 212 234V124C212 96 198 74 176 64H84Z"
+                    fill="url(#demoJarGlass)" stroke="#38BDF8" stroke-width="3"/>
+
+              <!-- Dropped Stars Container -->
+              <g id="droppedStarsLayer"></g>
+
+              <!-- Glass Shine -->
+              <path d="M66 116V218" stroke="white" stroke-width="4" stroke-linecap="round" stroke-opacity="0.28"/>
+            </svg>
+          </div>
+
+          <!-- Live Progress Meter -->
+          <div class="w-full max-w-xs mt-4">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-300">Jar Fill Level</span>
+              <span id="jarPercentText" class="text-star">0%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5">
+              <div id="jarProgressBar" class="h-full rounded-full bg-gradient-to-r from-cyanGlow via-skyGlow to-star transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. BENEFITS TABS / SWITCHER (STUDENTS, PARENTS, CSR/SCHOOLS)
+  ========================================================== -->
+  <section id="benefits" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Built for Everyone</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-cosmic-900 mb-3">Value for Students, Parents &amp; Institutions</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Switch tabs to see how Study Jar transforms daily learning outcomes.</p>
+      </div>
+
+      <!-- Role Toggle Buttons -->
+      <div class="flex flex-wrap justify-center gap-3 mb-10">
+        <button onclick="switchBenefitTab('students')" id="btab-students" class="benefit-tab px-6 py-3 rounded-2xl font-bold text-sm transition bg-cosmic-900 text-white shadow-md">
+          🎒 For Students
+        </button>
+        <button onclick="switchBenefitTab('parents')" id="btab-parents" class="benefit-tab px-6 py-3 rounded-2xl font-bold text-sm transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          👨‍👩‍👧 For Parents
+        </button>
+        <button onclick="switchBenefitTab('csr')" id="btab-csr" class="benefit-tab px-6 py-3 rounded-2xl font-bold text-sm transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          🏫 For CSR, NGOs &amp; Schools
+        </button>
+      </div>
+
+      <!-- Benefit Content Panels -->
+      <div id="bpanel-students" class="benefit-panel grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">⚡</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Faster Concept Mastery</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Grasp tough Math, Science, and Grammar chapters through 5-minute interactive quests instead of boring memorization.</p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">🌟</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Fun Streaks &amp; Collectibles</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Keep daily streaks alive, fill your glowing Study Jar, and unlock rare milestone badges you can proudly share.</p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">🛡️</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Zero Fear of Mistakes</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Instant hints and safe retries turn tricky questions into friendly puzzles, boosting confidence before school exams.</p>
+        </div>
+      </div>
+
+      <div id="bpanel-parents" class="benefit-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">😌</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Reduced Study Stress</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">No more daily battles over homework—kids willingly open Study Jar to maintain their streaks and fill their jars.</p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">📅</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Consistent Daily Habits</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Bite-sized daily quests build steady revision routines all year round, preventing last-minute exam cramming.</p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">💰</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Affordable for Every Home</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">A fraction of the cost of private tuitions or legacy EdTech bundles, with a generous free starter tier.</p>
+        </div>
+      </div>
+
+      <div id="bpanel-csr" class="benefit-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">🤝</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Sponsored Free Access</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">CSR organizations, NGOs, and government programmes can sponsor 100% free Pro access for underserved K-10 students.</p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">📶</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Offline-First Rural Reach</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Lightweight downloadable quest packs bridge educational inequality in Tier 2, Tier 3, and low-connectivity regions.</p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7">
+          <div class="text-3xl mb-3">📊</div>
+          <h3 class="text-lg font-bold text-cosmic-900 mb-2">Measurable Impact Reports</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Track student engagement, syllabus mastery, and learning gains across adopted schools with transparent dashboards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. SIMPLE PLANS & SPONSORED ACCESS SECTION
+  ========================================================== -->
+  <section id="plans" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">Simple Pricing</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-cosmic-900 mb-3">Accessible Plans &amp; Sponsored Access</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Start free today, upgrade for full offline syllabus access, or sponsor a classroom.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+        <!-- Plan 1: Free Explorer -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-4">Free Forever</span>
+            <h3 class="text-2xl font-bold text-cosmic-900 mb-1">Student Free Explorer</h3>
+            <p class="text-slate-500 text-sm mb-6">Perfect for trying daily quests &amp; building streaks.</p>
+            <div class="mb-6">
+              <span class="font-display text-4xl font-bold text-cosmic-900">₹0</span>
+              <span class="text-slate-500 text-sm"> / month</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> Daily starter quests (Math, Science, Grammar)</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> Personal virtual Study Jar &amp; basic badges</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> Safe retries &amp; daily streak tracker</li>
+            </ul>
+          </div>
+          <button onclick="openSignupModal('student')" class="w-full py-3.5 rounded-2xl border-2 border-cosmic-900 text-cosmic-900 font-bold text-sm hover:bg-cosmic-900 hover:text-white transition">
+            Start Free Explorer
+          </button>
+        </div>
+
+        <!-- Plan 2: Student Pro (Highlighted) -->
+        <div class="cosmic-bg text-white rounded-3xl p-8 border-2 border-star shadow-xl relative flex flex-col justify-between lg:-translate-y-2">
+          <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-star text-cosmic-900 text-xs font-bold shadow-star-glow">
+            Most Popular
+          </div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-cyanGlow text-xs font-bold mb-4">Full K-10 Access</span>
+            <h3 class="text-2xl font-bold mb-1">Student Pro</h3>
+            <p class="text-slate-300 text-sm mb-6">Complete syllabus mastery with offline packs.</p>
+            <div class="mb-2">
+              <span class="font-display text-4xl font-bold text-star">₹199</span>
+              <span class="text-slate-300 text-sm"> / month</span>
+            </div>
+            <p class="text-xs text-cyanGlow font-semibold mb-6">Or ₹1,499 / year (Save 37%)</p>
+            <ul class="space-y-3 text-sm text-slate-200 mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-star font-bold">★</span> Full Classes 1–10 syllabus quests</li>
+              <li class="flex items-center gap-2.5"><span class="text-star font-bold">★</span> Offline-first downloadable chapter packs</li>
+              <li class="flex items-center gap-2.5"><span class="text-star font-bold">★</span> Unlimited instant hints &amp; revision boosters</li>
+              <li class="flex items-center gap-2.5"><span class="text-star font-bold">★</span> Rare jar collectibles &amp; parent progress summary</li>
+            </ul>
+          </div>
+          <button onclick="openSignupModal('parent')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-star to-amber-400 text-cosmic-900 font-bold text-sm shadow-star-glow hover:scale-[1.02] transition">
+            Get Student Pro
+          </button>
+        </div>
+
+        <!-- Plan 3: CSR / NGO & School Sponsorship -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-4">Impact Partnership</span>
+            <h3 class="text-2xl font-bold text-cosmic-900 mb-1">CSR / NGO &amp; Schools</h3>
+            <p class="text-slate-500 text-sm mb-6">Sponsor free learning for underserved students.</p>
+            <div class="mb-6">
+              <span class="font-display text-3xl font-bold text-cosmic-900">Custom Bulk</span>
+              <span class="text-slate-500 text-sm"> / cohort</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> Bulk sponsored Pro accounts for rural/Tier-3 schools</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> Pre-loaded offline packs for low-bandwidth devices</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> Cohort impact analytics &amp; CSR reporting</li>
+            </ul>
+          </div>
+          <button onclick="openSignupModal('csr')" class="w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">
+            Request CSR / School Demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. FOOTER
+  ========================================================== -->
+  <footer class="bg-cosmic-950 text-slate-300 pt-14 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div class="text-center md:text-left">
+          <div class="font-display text-2xl font-bold text-white mb-1">
+            Study <span class="text-star">Jar</span>
+          </div>
+          <p class="text-sm text-slate-400">Gamified Learning for K-10 Success • Making daily study fun, stress-free, and accessible.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-5 text-sm">
+          <a href="#features" class="hover:text-star transition">Features</a>
+          <a href="#demo" class="hover:text-star transition">Try a Quest</a>
+          <a href="#impact" class="hover:text-star transition">Impact</a>
+          <a href="#plans" class="hover:text-star transition">Plans</a>
+          <button onclick="openSignupModal('student')" class="text-star font-semibold hover:underline">Early Access</button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
+        <p><strong class="text-slate-200">Study Jar</strong> — Built at BBD NIIT, Lucknow, Uttar Pradesh</p>
+        <p>Wadhwani Foundation Venture Journey • © 2026 Study Jar</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       EARLY ACCESS / DEMO REQUEST MODAL
+  ========================================================== -->
+  <div id="signupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cosmic-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <!-- Close Button -->
+      <button onclick="closeSignupModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition">
+        ✕
+      </button>
+
+      <!-- Form State -->
+      <div id="modalFormState">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-3">
+          ✨ Early Access &amp; Demo
+        </div>
+        <h3 id="modalTitle" class="text-2xl font-bold text-cosmic-900 mb-1">Join Study Jar Today</h3>
+        <p class="text-slate-500 text-sm mb-5">Select your role to start a free quest or request a school/CSR partnership demo.</p>
+
+        <form id="signupForm" onsubmit="handleSignupSubmit(event)" class="space-y-4">
+          <!-- Role Selector -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">I am a...</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setModalRole('student')" id="role-student" class="role-btn py-2.5 px-2 rounded-xl border-2 border-cosmic-900 bg-cosmic-900 text-white text-xs font-bold transition">
+                🎒 Student
+              </button>
+              <button type="button" onclick="setModalRole('parent')" id="role-parent" class="role-btn py-2.5 px-2 rounded-xl border-2 border-slate-200 text-slate-700 text-xs font-bold hover:border-slate-300 transition">
+                👨‍👩‍👧 Parent
+              </button>
+              <button type="button" onclick="setModalRole('csr')" id="role-csr" class="role-btn py-2.5 px-2 rounded-xl border-2 border-slate-200 text-slate-700 text-xs font-bold hover:border-slate-300 transition">
+                🏫 CSR/School
+              </button>
+            </div>
+            <input type="hidden" id="selectedRole" value="student" />
+          </div>
+
+          <div>
+            <label for="userName" class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+            <input id="userName" type="text" required placeholder="e.g., Rahul Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm" />
+          </div>
+
+          <div>
+            <label for="userEmail" class="block text-xs font-bold text-slate-700 mb-1">Email or Phone</label>
+            <input id="userEmail" type="text" required placeholder="e.g., rahul@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cosmic-900 to-cosmic-800 text-star font-bold text-sm shadow-lg hover:opacity-95 transition">
+            Unlock Free Access →
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="modalSuccessState" class="hidden text-center py-6">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">
+          🌟
+        </div>
+        <h3 class="text-2xl font-bold text-cosmic-900 mb-2">You're on the List!</h3>
+        <p id="successMessage" class="text-slate-600 text-sm mb-6">
+          Welcome to Study Jar! We've reserved your early access spot.
+        </p>
+        <button onclick="closeSignupModal()" class="px-6 py-2.5 rounded-xl bg-cosmic-900 text-white font-bold text-sm hover:opacity-90 transition">
+          Back to Study Jar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERACTIVE DEMO, TABS & MODAL LOGIC
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. MOBILE MENU TOGGLE
+    // ---------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 2. INTERACTIVE "FILL YOUR STUDY JAR" MINI-QUEST ENGINE
+    // ---------------------------------------------------------
+    const quizData = {
+      math: {
+        label: 'Math Quest',
+        badge: 'Math Wizard',
+        questions: [
+          {
+            q: 'If a triangle has angles 60° and 70°, what is the third angle?',
+            options: ['40°', '50°', '60°', '90°'],
+            answer: 1,
+            hint: 'The sum of all three angles in any triangle is always 180°. Try 180 − (60 + 70).'
+          },
+          {
+            q: 'What is 15% of 200?',
+            options: ['20', '25', '30', '35'],
+            answer: 2,
+            hint: '10% of 200 is 20, and 5% of 200 is 10. Add them together!'
+          },
+          {
+            q: 'Solve for x:  3x + 4 = 19',
+            options: ['x = 4', 'x = 5', 'x = 6', 'x = 7'],
+            answer: 1,
+            hint: 'Subtract 4 from 19 first (you get 15), then divide by 3.'
+          }
+        ]
+      },
+      science: {
+        label: 'Science Quest',
+        badge: 'Lab Explorer',
+        questions: [
+          {
+            q: 'Which gas do green plants absorb from the air during photosynthesis?',
+            options: ['Oxygen', 'Nitrogen', 'Carbon Dioxide', 'Hydrogen'],
+            answer: 2,
+            hint: 'Plants take in the gas that humans exhale, and release fresh Oxygen!'
+          },
+          {
+            q: 'What is the powerhouse of the cell?',
+            options: ['Nucleus', 'Mitochondria', 'Ribosome', 'Cell Wall'],
+            answer: 1,
+            hint: 'It generates most of the cell’s energy (ATP) and starts with the letter M.'
+          },
+          {
+            q: 'Which planet in our solar system is known as the Red Planet?',
+            options: ['Venus', 'Jupiter', 'Mars', 'Saturn'],
+            answer: 2,
+            hint: 'Iron oxide (rust) on its dusty surface gives this 4th planet a reddish glow.'
+          }
+        ]
+      },
+      grammar: {
+        label: 'English Grammar Quest',
+        badge: 'Grammar Star',
+        questions: [
+          {
+            q: 'Choose the correct verb: "Neither the teacher nor the students ___ late today."',
+            options: ['is', 'was', 'were', 'has'],
+            answer: 2,
+            hint: 'With "neither...nor", the verb agrees with the closest subject ("students" — plural).'
+          },
+          {
+            q: 'Which word is an adverb in: "Riya solved the puzzle quickly."?',
+            options: ['Riya', 'solved', 'puzzle', 'quickly'],
+            answer: 3,
+            hint: 'An adverb describes HOW an action is done—often ending in "-ly".'
+          },
+          {
+            q: 'Select the correct synonym for "Courageous":',
+            options: ['Timid', 'Brave', 'Quiet', 'Careless'],
+            answer: 1,
+            hint: 'Think of a word that means fearless and bold.'
+          }
+        ]
+      }
+    };
+
+    const subjectOrder = ['math', 'science', 'grammar'];
+    let currentSubject = 'math';
+    let currentQIndex = 0;
+    let starsEarned = 0;
+    let streak = 0;
+    let isTransitioning = false;
+
+    // Star coordinates inside the SVG jar for each of the 3 stars
+    const starPositions = [
+      { cx: 105, cy: 235, color: '#FFD166' },
+      { cx: 158, cy: 222, color: '#06D6A0' },
+      { cx: 130, cy: 175, color: '#FDE047' }
+    ];
+
+    function selectSubject(subject) {
+      currentSubject = subject;
+      currentQIndex = 0;
+      starsEarned = 0;
+      isTransitioning = false;
+
+      // Update Subject Tab Styling
+      document.querySelectorAll('.subject-tab').forEach(btn => {
+        btn.classList.remove('bg-star', 'text-cosmic-900', 'shadow-star-glow');
+        btn.classList.add('glass-dark', 'text-slate-200');
+      });
+      const activeBtn = document.getElementById(`tab-${subject}`);
+      activeBtn.classList.remove('glass-dark', 'text-slate-200');
+      activeBtn.classList.add('bg-star', 'text-cosmic-900', 'shadow-star-glow');
+
+      // Reset Jar Visuals
+      document.getElementById('droppedStarsLayer').innerHTML = '';
+      updateJarMeter(0);
+
+      // Show Quiz, Hide Celebration
+      document.getElementById('quizContainer').classList.remove('hidden');
+      document.getElementById('celebrationBox').classList.add('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const subjectObj = quizData[currentSubject];
+      const qObj = subjectObj.questions[currentQIndex];
+
+      document.getElementById('demoQuestionBadge').textContent = `Question ${currentQIndex + 1} of 3`;
+      document.getElementById('demoSubjectLabel').textContent = subjectObj.label;
+      document.getElementById('questionText').textContent = qObj.q;
+      document.getElementById('starCount').textContent = starsEarned;
+      document.getElementById('streakCount').textContent = streak;
+
+      // Hide Hint & Feedback
+      const hintBox = document.getElementById('hintBox');
+      hintBox.classList.add('hidden');
+      hintBox.textContent = `💡 Hint: ${qObj.hint}`;
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.add('hidden');
+
+      // Render Options
+      const optionsGrid = document.getElementById('optionsGrid');
+      optionsGrid.innerHTML = '';
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn text-left px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium text-sm sm:text-base transition flex items-center gap-3';
+        btn.innerHTML = `
+          <span class="w-7 h-7 shrink-0 rounded-lg bg-white/15 flex items-center justify-center text-xs font-bold">${String.fromCharCode(65 + idx)}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => checkAnswer(idx, btn);
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function toggleHint() {
+      document.getElementById('hintBox').classList.toggle('hidden');
+    }
+
+    function checkAnswer(selectedIdx, btnElement) {
+      if (isTransitioning) return;
+
+      const qObj = quizData[currentSubject].questions[currentQIndex];
+      const feedbackBox = document.getElementById('feedbackBox');
+
+      if (selectedIdx === qObj.answer) {
+        // Correct Answer!
+        isTransitioning = true;
+        starsEarned++;
+        streak++;
+
+        btnElement.classList.remove('bg-white/10', 'border-white/15');
+        btnElement.classList.add('bg-emerald-500/30', 'border-cyanGlow', 'text-white');
+
+        feedbackBox.className = 'mt-4 p-3.5 rounded-2xl bg-emerald-500/20 border border-cyanGlow/50 text-emerald-200 text-xs sm:text-sm font-semibold';
+        feedbackBox.textContent = '✨ Spot on! A glowing star just dropped into your Study Jar!';
+        feedbackBox.classList.remove('hidden');
+
+        // Drop Star into Jar & Update Progress
+        dropStarIntoJar(starsEarned - 1);
+        updateJarMeter(starsEarned);
+        document.getElementById('starCount').textContent = starsEarned;
+        document.getElementById('streakCount').textContent = streak;
+
+        setTimeout(() => {
+          currentQIndex++;
+          isTransitioning = false;
+          if (currentQIndex < 3) {
+            renderQuestion();
+          } else {
+            showCelebration();
+          }
+        }, 950);
+      } else {
+        // Safe Retry (No harsh penalty!)
+        btnElement.classList.add('animate-shake', 'bg-rose-500/25', 'border-rose-400/60');
+        setTimeout(() => btnElement.classList.remove('animate-shake'), 400);
+
+        feedbackBox.className = 'mt-4 p-3.5 rounded-2xl bg-amber-500/15 border border-star/40 text-amber-200 text-xs sm:text-sm font-semibold';
+        feedbackBox.textContent = 'Almost there! Safe retry — tap "Need a Hint?" and try another option.';
+        feedbackBox.classList.remove('hidden');
+      }
+    }
+
+    function dropStarIntoJar(starIndex) {
+      const layer = document.getElementById('droppedStarsLayer');
+      const pos = starPositions[starIndex] || { cx: 130, cy: 200, color: '#FFD166' };
+
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'animate-drop');
+
+      // 5-point star path centered at (pos.cx, pos.cy)
+      const starPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const x = pos.cx;
+      const y = pos.cy;
+      starPath.setAttribute(
+        'd',
+        `M ${x} ${y - 20} L ${x + 6} ${y - 6} L ${x + 21} ${y - 4} L ${x + 10} ${y + 6} L ${x + 13} ${y + 20} L ${x} ${y + 13} L ${x - 13} ${y + 20} L ${x - 10} ${y + 6} L ${x - 21} ${y - 4} L ${x - 6} ${y - 6} Z`
+      );
+      starPath.setAttribute('fill', pos.color);
+      g.appendChild(starPath);
+      layer.appendChild(g);
+    }
+
+    function updateJarMeter(count) {
+      const percent = Math.round((count / 3) * 100);
+      document.getElementById('jarPercentText').textContent = `${percent}%`;
+      document.getElementById('jarProgressBar').style.width = `${percent}%`;
+
+      // Update liquid glow height inside SVG jar (max height 180px from y=278 upwards)
+      const fillHeight = Math.round((count / 3) * 165);
+      const fillRect = document.getElementById('jarFillRect');
+      fillRect.setAttribute('y', 278 - fillHeight);
+      fillRect.setAttribute('height', fillHeight);
+    }
+
+    function showCelebration() {
+      document.getElementById('quizContainer').classList.add('hidden');
+      document.getElementById('badgeName').textContent = quizData[currentSubject].badge;
+      document.getElementById('celebrationBox').classList.remove('hidden');
+    }
+
+    function resetSubject() {
+      selectSubject(currentSubject);
+    }
+
+    function nextSubject() {
+      const nextIdx = (subjectOrder.indexOf(currentSubject) + 1) % subjectOrder.length;
+      selectSubject(subjectOrder[nextIdx]);
+    }
+
+    // Initialize default Math quest on page load
+    selectSubject('math');
+
+    // ---------------------------------------------------------
+    // 3. BENEFITS TABS SWITCHER
+    // ---------------------------------------------------------
+    function switchBenefitTab(tabKey) {
+      document.querySelectorAll('.benefit-tab').forEach(btn => {
+        btn.classList.remove('bg-cosmic-900', 'text-white', 'shadow-md');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const activeTab = document.getElementById(`btab-${tabKey}`);
+      activeTab.classList.remove('bg-slate-100', 'text-slate-700');
+      activeTab.classList.add('bg-cosmic-900', 'text-white', 'shadow-md');
+
+      document.querySelectorAll('.benefit-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`bpanel-${tabKey}`).classList.remove('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 4. EARLY ACCESS / CSR DEMO MODAL LOGIC
+    // ---------------------------------------------------------
+    const signupModal = document.getElementById('signupModal');
+    const modalFormState = document.getElementById('modalFormState');
+    const modalSuccessState = document.getElementById('modalSuccessState');
+
+    function openSignupModal(defaultRole = 'student') {
+      setModalRole(defaultRole);
+      modalFormState.classList.remove('hidden');
+      modalSuccessState.classList.add('hidden');
+      signupModal.classList.remove('hidden');
+      signupModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSignupModal() {
+      signupModal.classList.add('hidden');
+      signupModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function setModalRole(role) {
+      document.getElementById('selectedRole').value = role;
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.remove('border-cosmic-900', 'bg-cosmic-900', 'text-white');
+        btn.classList.add('border-slate-200', 'text-slate-700');
+      });
+      const activeRoleBtn = document.getElementById(`role-${role}`);
+      activeRoleBtn.classList.remove('border-slate-200', 'text-slate-700');
+      activeRoleBtn.classList.add('border-cosmic-900', 'bg-cosmic-900', 'text-white');
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const role = document.getElementById('selectedRole').value;
+
+      const roleLabels = {
+        student: 'Student Free Quest',
+        parent: 'Parent & Family Access',
+        csr: 'CSR / School Sponsorship Demo'
+      };
+
+      document.getElementById('successMessage').textContent =
+        `Thank you, ${name}! Your ${roleLabels[role]} request is confirmed. Our BBD NIIT Study Jar team will reach out shortly.`;
+
+      modalFormState.classList.add('hidden');
+      modalSuccessState.classList.remove('hidden');
+      document.getElementById('signupForm').reset();
+    }
+
+    // Close modal when clicking outside the dialog card
+    signupModal.addEventListener('click', (e) => {
+      if (e.target === signupModal) closeSignupModal();
+    });
+  </script>
+</body>
+</html>
